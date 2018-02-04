@@ -1,9 +1,19 @@
 # Summary
 HPCC Systems is designed to solve a set of problems:
 
-1. Find and clean dirty data
-2. Incorporate changes to incoming schema quickly and efficiently
-3. Offer the data science tools to find attributes and do analysis
-4. Manage versions of data snapshots (files and queries)
-5. Manage the overall data workflow from data collection to analysis 
+1. Find and clean dirty data (what is dirty today might be valuable tomorrow)
+2. Manage many versions of data (each version can be uniquely valuable)
+3. Manage the overall data workflow from data collection to analysis 
 
+Let us consider each problems in the following sections.
+
+# The Dirty Data Problem
+
+Dirty data can be categorized into the following:
+
+* Unclean data like _incorrect spelling, incorrect age range etc._
+* Misclassified data like _incorrect gender classification (male vs. female)_
+* Missing values like _city or state in an address_
+* Duplication like _repeating customer names or customer identification_
+* Noisy data, where the data used to solve the current problem is recorded
+* Data value hidden in complex content like HTML or Text or Video or Images
