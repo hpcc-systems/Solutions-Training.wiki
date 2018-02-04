@@ -27,3 +27,7 @@ Let us consider an example to prove the above statement:
 An obvious typo is not significant to stop two records from being matched, and records that matched might not be a match.
 
 Learning from data and the knowledge of the domain is important. A technology that enables a learning based approach to solving data problems is needed. 
+
+# Manage many versions of data
+
+Relying on a single version of truth has many drawbacks. Business logic developed using the single version can be wrong because of inaccurate data. 
