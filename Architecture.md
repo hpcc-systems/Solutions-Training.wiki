@@ -23,3 +23,7 @@ Identifying clean vs. dirty data is dependent on the context and the domain. Mak
 Let us consider an example to prove the above statement:
 
 [[images/duplicate-names.png]]
+
+An obvious typo is not significant to stop two records from being matched, and records that matched might not be a match.
+
+Learning from data and the knowledge of the domain is important. A technology that enables a learning based approach to solving data problems is needed. 
