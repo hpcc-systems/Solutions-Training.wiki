@@ -16,4 +16,6 @@ Dirty data can be categorized into the following:
 * Missing values like _city or state in an address_
 * Duplication like _repeating customer names or customer identification_
 * Noisy data, where the data used to solve the current problem is recorded
-* Data value hidden in complex content like HTML or Text or Video or Images
+* Data value hidden in complex content like _HTML or Text or Video or Images_
+
+Identifying clean vs. dirty data is dependent on the context and the domain. Making assumptions can lead to significant errors. 
