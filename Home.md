@@ -10,10 +10,10 @@ HPCC Systems is used and certified in production environments within LexisNexis.
 The following are a few facts that you need to keep in mind:
 
 * HPCC Systems is licensed under the Apache 2.0 License
-* There is only one version of HPCC Systems, and it is the open sources version (no bait and switch)
-* World class online training and documentation is 100% free
-* Super AWS integration with Open Source cloud formation templates
-* Free support for startups and enterprise willing to build their own HPCC Systems expertise
+* LexisNexis uses the Open Source version
+* 100% free online training and documentation
+* AWS integration with Open Source cloud formation templates
+* 100% free support for startups and enterprise willing to build their own HPCC Systems expertise
 
 The HPCC Systems introduction is divided into the following two parts:
 
