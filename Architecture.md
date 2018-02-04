@@ -19,3 +19,7 @@ Dirty data can be categorized into the following:
 * Data value hidden in complex content like _HTML or Text or Video or Images_
 
 Identifying clean vs. dirty data is dependent on the context and the domain. Making assumptions can lead to significant errors. 
+
+Let us consider an example to prove the above statement:
+
+ 
