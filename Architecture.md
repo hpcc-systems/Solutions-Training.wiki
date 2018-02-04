@@ -7,7 +7,7 @@ HPCC Systems is designed to solve a set of problems:
 
 Let us consider each problems in the following sections.
 
-# The Dirty Data Problem
+# The dirty data problem
 
 Dirty data can be categorized into the following:
 
