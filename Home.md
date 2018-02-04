@@ -13,7 +13,7 @@ The following are a few facts that you need to keep in mind:
 * LexisNexis uses the Open Source version
 * 100% free online training and documentation
 * AWS integration with Open Source cloud formation templates
-* 100% free support for startups and enterprise willing to build their own HPCC Systems expertise
+* 100% free support for companies willing to build their own HPCC Systems expertise
 
 The HPCC Systems introduction is divided into the following two parts:
 
