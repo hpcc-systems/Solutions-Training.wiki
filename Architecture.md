@@ -34,7 +34,7 @@ Relying on a single version of truth has many drawbacks. Business logic develope
 
 [[images/many-versions.png]]
 
-The following example shows how many versions of the data help accurately identify a person.
+The following example shows many versions of the data help accurately identify a person.
 
 [[images/many-versions-example.png]] 
 
