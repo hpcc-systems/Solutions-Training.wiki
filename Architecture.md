@@ -33,3 +33,8 @@ Learning from data and the knowledge of the domain is important. A technology th
 Relying on a single version of truth has many drawbacks. Business logic developed using the single version can be wrong because of inaccurate data. 
 
 [[images/many-versions.png]]
+
+The following example shows how many versions of the data help accurately identify a person.
+
+[[images/many-versions-example.png]] 
+
