@@ -22,4 +22,4 @@ Identifying clean vs. dirty data is dependent on the context and the domain. Mak
 
 Let us consider an example to prove the above statement:
 
- 
+[[images/duplicate-names.png]]
