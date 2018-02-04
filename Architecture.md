@@ -1,5 +1,5 @@
 # Summary
-HPCC Systems solved a set of problems:
+HPCC Systems is designed to solve a set of problems:
 
 1. Find and clean dirty data
 2. Incorporate changes to incoming schema quickly and efficiently
