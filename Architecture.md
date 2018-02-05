@@ -1,12 +1,12 @@
 # Summary
 HPCC Systems is designed to solve a set of problems:
 
-1. Find and clean dirty data
+1. Clean dirty data
 2. Data analysis
 3. All data is significant
 4. Performance, scalability and reliability
 
-# Find and clean dirty data
+# Clean dirty data
 
 Dirty data can be categorized into the following:
 
@@ -50,5 +50,9 @@ Creating a uniform shape of the data is very important to the downstream analyti
 
 Assuming that the dirty data problem and managing versions of the data has been solved, analyzing and providing insight from the data will be the next step.
 
-Using the same example of matching "Marcia Marsupial" and "Karen Knagaroo", we can explain the difference between a data cleaning step and an analysis step.  
+Using the same example of matching "Marcia Marsupial" and "Karen Knagaroo", we can explain the difference between a data cleaning step and an analysis step. Identifying Marcia and Karen as the same person is the responsibility of the clean process. Identifying that this person lived at three addresses is the responsibility of the analysis process. 
+
+The analysis process identifies interesting attributes and entity relations. Attributes are typically aggregation values (count, sum etc.) that can be valuable in building predictive models. 
+
+[[images/analysis-example.png]]
 
