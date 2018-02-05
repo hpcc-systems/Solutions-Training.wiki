@@ -93,7 +93,14 @@ The Thor middleware components:
 [[images/middleware.png]]
 
 A Thor cluster can run on a single compute node or multiple compute node as show below. 
+
+
 [[images/thor-single-server.png]]
+
+
+
 [[images/thor-multi-server.png]]
+
+
 Production environments should separate the middleware services from the Thor master and slaves. 
 
