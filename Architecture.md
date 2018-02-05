@@ -86,5 +86,16 @@ The Thor cluster is based on a master/slave design. Each data partition is proce
 
 [[images/thor-master-slave.png]]
 
+### The Middleware
+
+The Middleware are a set of services that manage Thor clusters. They are responsible for: 
+
+* Accepting process requests, coordinating its execution and returning the results.
+* Storing the metadata for data stored on the cluster
+* Storing execution results
+* A management interface to observe the results, start and stop process executions, and manage the cluster components
+
+
+[[images/middleware.png]]
 
 
