@@ -66,9 +66,11 @@ Hopefully, a case has been made for a Big Data processing system. Learning from 
 
 The HPCC Systems is comprised of two components: 
 
-The **Thor** component is a cluster that cleans, standardizes and analyzes data as a **non real-time** process.
+The **Thor** component is a cluster that executes programs to clean, standardize and analyze data as a **batch** process.
 
 The **ROXIE** component is a cluster that is similar to Thor in function but is used for **real-time** processing and concurrent usage.
+
+Thor and ROXIE are programs are written in **ECL** (Enterprise Control Language) 
 
 The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
 [[images/data-parts.png]]
@@ -77,7 +79,7 @@ The above is an example of a file with 8 records split into 4 parts with 2 recor
 
 ## Thor
 
-The Thor cluster is based on a master/slave design. Each data partition is processed by a slave process, and the master process manages the slave processes.
+The Thor cluster is based on a master/slave design. Each data partition is processed by a slave process, and a master process manages the slave processes.
 [[images/thor-master-slave.png]]
 
 ### The Middleware
@@ -107,7 +109,19 @@ A Thor cluster can run on a single compute node or multiple compute node as show
 
 
 
-Production environments should separate the middleware services from the Thor master and slave processes. This will help in (1) expanding the cluster and (2) add additional clusters that are managed by the same middleware.
+Production environments should run the middleware services on a separate node (or nodes). This will help in expanding (in the future) the processing capabilities by adding compute nodes to a single cluster or adding multiple clusters. 
+
+ECL programs are executed on Thor by submitting the program code to the ESP service. The following are the steps:
+
+* ECL program is written in an IDE and submitted to ESP
+* The program is stored in DALI as a workunit (a logical container for the ECL program and results)
+* The ECLCC server picks up the workunit, determines what you want from your ECL program, then generates C++ code to run the program and compiles it to a DLL (that is stored in the workunit)
+* ECL Agent picks up the compiled workunit and passes it on to the targeted Thor cluster
+* Thor executes the program and reports the results
+* The results are placed in the workunit in DALI and reported back to the IDE
+
+
+ 
 
 
 
