@@ -113,12 +113,12 @@ Production environments should run the middleware services on a separate node (o
 
 ECL programs are executed on Thor by submitting the program code to the ESP service. The following are the steps:
 
-* ECL program is written in an IDE and submitted to ESP
-* The program is stored in DALI as a workunit (a logical container for the ECL program and results)
-* The ECLCC server picks up the workunit, determines what you want from your ECL program, then generates C++ code to run the program and compiles it to a DLL (that is stored in the workunit)
-* ECL Agent picks up the compiled workunit and passes it on to the targeted Thor cluster
-* Thor executes the program and reports the results
-* The results are placed in the workunit in DALI and reported back to the IDE
+1. ECL program is written in an IDE and submitted to ESP
+2. The program is stored in DALI as a workunit (a logical container for the ECL program and results)
+3. The ECLCC server picks up the workunit, determines what you want from your ECL program, then generates C++ code to run the program and compiles it to a DLL (that is stored in the workunit)
+4. ECL Agent picks up the compiled workunit and passes it on to the targeted Thor cluster
+5. Thor executes the program and reports the results
+6. The results are placed in the workunit in DALI and reported back to the IDE
 
 
  
