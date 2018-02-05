@@ -99,7 +99,12 @@ A Thor cluster can run on a single compute node or multiple compute node as show
 
 
 
+
+
 [[images/thor-multi-server.png]]
+
+
+
 
 
 Production environments should separate the middleware services from the Thor master and slaves. 
