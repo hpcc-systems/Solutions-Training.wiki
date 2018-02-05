@@ -6,7 +6,7 @@ HPCC Systems is designed to solve a set of problems:
 3. All data is significant
 4. Performance, scalability and reliability
 
-# Clean dirty data
+# 1. Clean dirty data
 
 Dirty data can be categorized into the following:
 
@@ -46,7 +46,7 @@ The following example shows many versions of the data help accurately identify a
 Creating a uniform shape of the data is very important to the downstream analytical processes. Constant changes to the shape (structure) of the data make it hard to program the analytic processes that depend on the data. 
 
 
-# Data analysis
+# 2. Data analysis
 
 Assuming that the dirty data problem and managing versions of the data has been solved, analyzing and providing insight from the data will be the next step.
 
@@ -55,4 +55,14 @@ Using the same example of matching "Marcia Marsupial" and "Karen Knagaroo", we c
 The analysis process identifies interesting attributes and entity relations. Attributes are typically aggregation values (count, sum etc.) that can be valuable in building predictive models. 
 
 [[images/analysis-example.png]]
+
+# 3. All data is significant
+
+The biggest mistake in a traditional data warehouse is storing data that is deemed significant. Any other data points are dropped. In addition, because of data storage limitations, exactly one version of the data is stored. Therefore, a very limited data learning environment is produced.
+
+To be successful at data science, the data scientist has to be given all the data to work with. No data is insignificant. 
+
+# 4. Performance, scalability and reliability
+
+Hopefully, a case has been made for a Big Data processing system. Learning from historic data, performing sophisticated analysis and keeping all the data around needs significant processing power, reliability and ultimately scalability.  
 
