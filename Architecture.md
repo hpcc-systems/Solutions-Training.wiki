@@ -1,11 +1,12 @@
 # Summary
 HPCC Systems is designed to solve a set of problems:
 
-1. Find and clean dirty data (what is dirty today might be valuable tomorrow)
-2. Manage many versions of data (each version can be uniquely valuable)
-3. Manage the overall data workflow from data collection to analysis 
+1. Find and clean dirty data
+2. Data analysis
+3. All data is significant
+4. Performance, scalability and reliability
 
-# The dirty data problem
+# Find and clean dirty data
 
 Dirty data can be categorized into the following:
 
@@ -18,6 +19,10 @@ Dirty data can be categorized into the following:
 
 Identifying clean vs. dirty data is dependent on the context and the domain. Making assumptions can lead to significant errors. 
 
+The following are three important steps in data cleaning 
+
+## Learn from data 
+
 Let us consider an example to prove the above statement:
 
 [[images/duplicate-names.png]]
@@ -26,7 +31,7 @@ An obvious typo is not significant to stop two records from being matched, and r
 
 Learning from data and the knowledge of the domain is important. A technology that enables a learning based approach to solving data problems is needed. 
 
-# Manage many versions of data
+## Enhance the accuracy of the data by using many versions
 
 Relying on a single version of truth has many drawbacks. Business logic developed using the single version can be wrong because of inaccurate data. 
 
@@ -35,4 +40,15 @@ Relying on a single version of truth has many drawbacks. Business logic develope
 The following example shows many versions of the data help accurately identify a person.
 
 [[images/many-versions-example.png]] 
+
+## Standardize
+
+Creating a uniform shape of the data is very important to the downstream analytical processes. Constant changes to the shape (structure) of the data make it hard to program the analytic processes that depend on the data. 
+
+
+# Data analysis
+
+Assuming that the dirty data problem and managing versions of the data has been solved, analyzing and providing insight from the data will be the next step.
+
+Using the same example of matching "Marcia Marsupial" and "Karen Knagaroo", we can explain the difference between a data cleaning step and an analysis step.  
 
