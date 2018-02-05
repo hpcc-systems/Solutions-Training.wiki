@@ -66,5 +66,11 @@ To be successful at data science, the data scientist has to be given all the dat
 
 Hopefully, a case has been made for a Big Data processing system. Learning from historic data, performing sophisticated analysis and keeping all the data around needs significant processing power, reliability and ultimately scalability.  
 
-# The HPCC Systems Architecture
+# The HPCC Systems Design 
+
+The HPCC Systems is comprised of two components. The **Thor** component solves the four problems stated in the summary section. Its parallel processing architecture is based on a distributed file system, where a single file is split into N parts. N is the parallel processors available to process the data. 
+
+[[images/data-parts.png]]
+
+
 
