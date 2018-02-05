@@ -62,7 +62,7 @@ To be successful at data science, the data scientist has to be given all the dat
 
 Hopefully, a case has been made for a Big Data processing system. Learning from historic data, performing sophisticated analysis and keeping all the data around needs significant processing power, reliability and ultimately scalability.  
 
-# The HPCC Systems Design 
+# The HPCC Systems design 
 
 The HPCC Systems is comprised of two components: 
 
@@ -92,6 +92,8 @@ The Middleware are a set of services that manage Thor clusters. They are respons
 The Thor middleware components:
 [[images/middleware.png]]
 
-
-
+A Thor cluster can run on a single compute node or multiple compute node as show below. 
+[[images/thor-single-server.png]]
+[[images/thor-multi-server.png]]
+Production environments should separate the middleware services from the Thor master and slaves. 
 
