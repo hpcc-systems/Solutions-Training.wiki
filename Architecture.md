@@ -68,11 +68,11 @@ Hopefully, a case has been made for a Big Data processing system. Learning from 
 
 # The HPCC Systems Design 
 
-The HPCC Systems is comprised of two components. The **Thor** component solves the four problems stated in the summary section. Its parallel processing architecture is based on a distributed file system, where a single file is split into N parts. N is the parallel processors available to process the data. 
+The HPCC Systems is comprised of two components. The **Thor** component solves the four problems stated in the summary section. Its parallel processing architecture is based on a distributed file system, where a single file is split into N parts. N is the Thor parallel processes available to process the data. 
 
 [[images/data-parts.png]]
 
-The above is an example of a file with 8 records split into 4 parts. Each part assigned to a processor. 
+The above is an example of a file with 8 records split into 4 parts. Each part assigned to a Thor process. 
 
 What is a Thor Process?
 
