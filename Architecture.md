@@ -72,5 +72,5 @@ The HPCC Systems is comprised of two components. The **Thor** component solves t
 
 [[images/data-parts.png]]
 
-
+The above is an example of a file with 8 records split into 4 parts. Each part assigned to a processor. 
 
