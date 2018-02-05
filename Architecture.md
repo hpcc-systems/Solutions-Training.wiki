@@ -107,5 +107,7 @@ A Thor cluster can run on a single compute node or multiple compute node as show
 
 
 
-Production environments should separate the middleware services from the Thor master and slaves. 
+Production environments should separate the middleware services from the Thor master and slave processes. This will help in (1) expanding the cluster and (2) add additional clusters that are managed by the same middleware.
+
+
 
