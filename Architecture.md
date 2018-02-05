@@ -24,7 +24,6 @@ The following are three important steps in data cleaning
 ### Learn from data 
 
 Let us consider an example to prove the above statement:
-
 [[images/duplicate-names.png]]
 
 An obvious typo is not significant to stop two records from being matched, and records that matched might not be a match.
@@ -34,11 +33,9 @@ Learning from data and the knowledge of the domain is important. A technology th
 ### Enhance the accuracy of the data by using many versions
 
 Relying on a single version of truth has many drawbacks. Business logic developed using the single version can be wrong because of inaccurate data. 
-
 [[images/many-versions.png]]
 
 The following example shows many versions of the data help accurately identify a person.
-
 [[images/many-versions-example.png]] 
 
 ### Standardize
@@ -53,7 +50,6 @@ Assuming that the dirty data problem and managing versions of the data has been 
 Using the same example of matching "Marcia Marsupial" and "Karen Knagaroo", we can explain the difference between a data cleaning step and an analysis step. Identifying Marcia and Karen as the same person is the responsibility of the clean process. Identifying that this person lived at three addresses is the responsibility of the analysis process. 
 
 The analysis process identifies interesting attributes and entity relations. Attributes are typically aggregation values (count, sum etc.) that can be valuable in building predictive models. 
-
 [[images/analysis-example.png]]
 
 ## 3. All data is significant
@@ -75,7 +71,6 @@ The **Thor** component is a cluster that cleans, standardizes and analyzes data 
 The **ROXI** component is a cluster that is similar to Thor in function but is used for **real-time** processing and concurrent usage.
 
 The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
-
 [[images/data-parts.png]]
 
 The above is an example of a file with 8 records split into 4 parts with 2 records in each part. Each part is assigned to a process. A 100,000 record file would be split into 4 parts with each part containing 25,000 records.
@@ -83,7 +78,6 @@ The above is an example of a file with 8 records split into 4 parts with 2 recor
 ## Thor
 
 The Thor cluster is based on a master/slave design. Each data partition is processed by a slave process, and the master process manages the slave processes.
-
 [[images/thor-master-slave.png]]
 
 ### The Middleware
@@ -96,7 +90,6 @@ The Middleware are a set of services that manage Thor clusters. They are respons
 * A management interface to observe the results, start and stop program executions, and manage the cluster components
 
 The Thor middleware components:
-
 [[images/middleware.png]]
 
 
