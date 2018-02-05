@@ -68,13 +68,21 @@ Hopefully, a case has been made for a Big Data processing system. Learning from 
 
 # The HPCC Systems Design 
 
-The HPCC Systems is comprised of two components. The **Thor** component solves the four problems stated in the summary section. Its parallel processing architecture is based on a distributed file system, where a single file is split into N parts. N is the Thor parallel processes available to process the data. 
+The HPCC Systems is comprised of two components: 
+
+The **Thor** component is a cluster that cleans, standardizes and analyzes data in a non real-time job.
+
+The **ROXI** component is a cluster that is similar to Thor in function but is used for real-time job processing.
+
+The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
 
 [[images/data-parts.png]]
 
-The above is an example of a file with 8 records split into 4 parts. Each part assigned to a Thor process. 
+The above is an example of a file with 8 records split into 4 parts with 2 records in each part. Each part is assigned to a process. A 100,000 record file would be split into 4 parts with each part containing 25,000 records.
 
-What is a Thor Process?
+## Thor
 
-A Thor processor is a program used to perform computations on a part of a distributed file. A single Thor cluster can have many processors based on the compute power available. 
+The Thor cluster is based on a master/slave design. Each data partition is processed by a slave process, and the master process manages the slave processes.
+
+[[images/thor-master-slave.png]]
 
