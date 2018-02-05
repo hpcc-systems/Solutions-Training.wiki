@@ -6,7 +6,7 @@ HPCC Systems is designed to solve a set of problems:
 3. All data is significant
 4. Performance, scalability and reliability
 
-# 1. Clean dirty data
+## 1. Clean dirty data
 
 Dirty data can be categorized into the following:
 
@@ -21,7 +21,7 @@ Identifying clean vs. dirty data is dependent on the context and the domain. Mak
 
 The following are three important steps in data cleaning 
 
-## Learn from data 
+### Learn from data 
 
 Let us consider an example to prove the above statement:
 
@@ -31,7 +31,7 @@ An obvious typo is not significant to stop two records from being matched, and r
 
 Learning from data and the knowledge of the domain is important. A technology that enables a learning based approach to solving data problems is needed. 
 
-## Enhance the accuracy of the data by using many versions
+### Enhance the accuracy of the data by using many versions
 
 Relying on a single version of truth has many drawbacks. Business logic developed using the single version can be wrong because of inaccurate data. 
 
@@ -41,12 +41,12 @@ The following example shows many versions of the data help accurately identify a
 
 [[images/many-versions-example.png]] 
 
-## Standardize
+### Standardize
 
 Creating a uniform shape of the data is very important to the downstream analytical processes. Constant changes to the shape (structure) of the data make it hard to program the analytic processes that depend on the data. 
 
 
-# 2. Data analysis
+## 2. Data analysis
 
 Assuming that the dirty data problem and managing versions of the data has been solved, analyzing and providing insight from the data will be the next step.
 
@@ -56,13 +56,15 @@ The analysis process identifies interesting attributes and entity relations. Att
 
 [[images/analysis-example.png]]
 
-# 3. All data is significant
+## 3. All data is significant
 
 The biggest mistake in a traditional data warehouse is storing data that is deemed significant. Any other data points are dropped. In addition, because of data storage limitations, exactly one version of the data is stored. Therefore, a very limited data learning environment is produced.
 
 To be successful at data science, the data scientist has to be given all the data to work with. No data is insignificant. 
 
-# 4. Performance, scalability and reliability
+## 4. Performance, scalability and reliability
 
 Hopefully, a case has been made for a Big Data processing system. Learning from historic data, performing sophisticated analysis and keeping all the data around needs significant processing power, reliability and ultimately scalability.  
+
+# The HPCC Systems Architecture
 
