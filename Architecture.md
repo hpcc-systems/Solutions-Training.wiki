@@ -70,9 +70,9 @@ Hopefully, a case has been made for a Big Data processing system. Learning from 
 
 The HPCC Systems is comprised of two components: 
 
-The **Thor** component is a cluster that cleans, standardizes and analyzes data in a non real-time job.
+The **Thor** component is a cluster that cleans, standardizes and analyzes data as a **non real-time** process.
 
-The **ROXI** component is a cluster that is similar to Thor in function but is used for real-time job processing.
+The **ROXI** component is a cluster that is similar to Thor in function but is used for **real-time** processing and concurrent usage.
 
 The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
 
