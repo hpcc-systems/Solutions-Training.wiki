@@ -74,3 +74,7 @@ The HPCC Systems is comprised of two components. The **Thor** component solves t
 
 The above is an example of a file with 8 records split into 4 parts. Each part assigned to a processor. 
 
+What is a Thor Processor?
+
+A Thor processor is a program used to perform computations on a part of a distributed file. A single Thor cluster can have many processors based on the compute power available. 
+
