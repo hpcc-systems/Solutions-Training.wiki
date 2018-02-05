@@ -86,3 +86,5 @@ The Thor cluster is based on a master/slave design. Each data partition is proce
 
 [[images/thor-master-slave.png]]
 
+
+
