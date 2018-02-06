@@ -115,6 +115,10 @@ ECL programs are executed on Thor by submitting the program code to the ESP serv
 
 [[images/program-execution-thor.png]]
 
+## ROXIE
+
+ROXIE a service engine. Data analysis outputs from Thor is published to ROXIE as a service. The service can be invoked using SOAP or REST.
+
 
  
 
