@@ -111,14 +111,9 @@ A Thor cluster can run on a single compute node or multiple compute node as show
 
 Production environments should run the middleware services on a separate node (or nodes). This will help in expanding (in the future) the processing capabilities by adding compute nodes to a single cluster or adding multiple clusters. 
 
-ECL programs are executed on Thor by submitting the program code to the ESP service. The following are the steps:
+ECL programs are executed on Thor by submitting the program code to the ESP service. The following describes the execution flow:
 
-1. ECL program is written in an IDE and submitted to ESP
-2. The program is stored in DALI as a workunit (a logical container for the ECL program and results)
-3. The ECLCC server picks up the workunit, determines what you want from your ECL program, then generates C++ code to run the program and compiles it to a DLL (that is stored in the workunit)
-4. ECL Agent picks up the compiled workunit and passes it on to the targeted Thor cluster
-5. Thor executes the program and reports the results
-6. The results are placed in the workunit in DALI and reported back to the IDE
+[[images/program-execution-thor.png]]
 
 
  
