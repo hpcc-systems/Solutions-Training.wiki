@@ -158,6 +158,8 @@ A ROXIE service creation process involves the following steps:
 4. Deploy the package definition file. This copies the associated data to the ROXIE cluster.
 5. Invoke the ROXIE query via SOAP or REST
 
+[[images/roxie-data-flow.png]]
+
 NOTE: Packages are used to separate data from the code. Therefore, new data can be copied without altering the deployed code.  
 
 
