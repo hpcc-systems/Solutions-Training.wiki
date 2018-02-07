@@ -72,9 +72,9 @@ The HPCC Systems is comprised of three components:
 
 The **ECL program** is the application/code that is executed on Thor and Roxie
 
-**Thor** is a **batch** processing container for ECL programs. The Thor executed programs are usually long running (more than a few seconds).
+**Thor** is a **batch** processing container for ECL programs and data. The Thor executed programs are usually long running (more than a few seconds).
 
-**ROXIE** is a **real-time** services container for ECL programs. ROXIE programs execute in sub second times. 
+**ROXIE** is a **real-time** services container for ECL programs and data. ROXIE programs execute in sub second times. 
 
 The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
 [[images/data-parts.png]]
@@ -168,4 +168,6 @@ The **compiled query service** as a DLL. Hundreds of query services can be deplo
 The **Server** process accepts client requests, executes the query service and returns the result to the client. One of the important features of the server is to manage the execution of the data flow graph. If it determines a node in a graph requires data, it sends the request to the slave components in the cluster that have the data. The Server communicates to the Slaves via multicast to account for node failures. The Server then collates the data from the slaves and executes the data flow step. Once the entire graph is executed, the Server returns the result to the calling client.
 
 The **Slave** process is mainly responsible for a disk fetch or a single ECL function like a filtered index read. The Slave process receives requests only from a Server process.
+
+[[images/roxie-components.png]]
 
