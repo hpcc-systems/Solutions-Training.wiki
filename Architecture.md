@@ -72,11 +72,9 @@ The HPCC Systems is comprised of three components:
 
 The **ECL program** is the application/code that is executed on Thor and Roxie
 
-The **Thor** component is a cluster that executes ECL programs as a **batch** process.
+**Thor** is a **batch** processing container for ECL programs. The Thor executed programs are usually long running (more than a few seconds).
 
-The **ROXIE** component is a cluster that is similar to Thor in function but is used for **real-time** processing and concurrent usage.
-
-Thor and ROXIE are programs are written in **ECL** (Enterprise Control Language) 
+**ROXIE** is a **real-time** services container for ECL programs. ROXIE programs execute in sub second times. 
 
 The core design goals for both Thor and Roxie is the same. Both process the data by using a divide and conquer approach. Data is divided into parts and processed in parallel.
 [[images/data-parts.png]]
