@@ -101,7 +101,7 @@ joinedDS := JOIN(employeeDS, salaryDS,
 OUTPUT(joinedDS);
 ```
 
-...And the ECL programs compiled execution graph:
+...and the ECL programs compiled execution graph:
 
 [[images/ecl-graph.png]] 
 
