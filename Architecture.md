@@ -82,6 +82,8 @@ The above is an example of a file with 8 records split into 4 parts with 2 recor
 ## ECL
 ECL is a declarative programming language. The ECL code generates an executable data flow graph that is interpreted at runtime. The execution graph and the associated code is packaged as a C++ program and compiled into a DLL. 
 
+A simple ECL program:
+
 ```ecl
 //Read data from employee and salary files
 employeeDS := DATASET(...);
@@ -91,13 +93,17 @@ salaryDS := DATASET(...);
 //Output Employee Data
 OUTPUT(employeeDS);
 
-//Join two datasets
+//Join the two datasets
 joinedDS := JOIN(employeeDS, salaryDS, 
                  LEFT.employeeId=RIGHT.employeeId);
 
 //Output the joined datasets
 OUTPUT(joinedDS);
 ```
+
+...And the ECL programs compiled execution graph:
+
+[[images/ecl-graph.svg]] 
 
 ## Thor
 
