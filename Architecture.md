@@ -5,7 +5,7 @@ HPCC Systems is designed to:
 2. Perform data integration
 3. Perform data analysis
 4. Store and process Big Data
-5. Perform and Scale reliably
+5. Perform and scale reliably
 
 ## Clean data
 
