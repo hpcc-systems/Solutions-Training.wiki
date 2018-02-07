@@ -103,7 +103,7 @@ OUTPUT(joinedDS);
 
 ...And the ECL programs compiled execution graph:
 
-[[images/ecl-graph.svg]] 
+[[images/ecl-graph.png]] 
 
 ## Thor
 
