@@ -64,9 +64,11 @@ Hopefully, a case has been made for a Big Data processing system. Learning from 
 
 # The HPCC Systems design 
 
-The HPCC Systems is comprised of two components: 
+The HPCC Systems is comprised of three components: 
 
-The **Thor** component is a cluster that executes programs to clean, standardize and analyze data as a **batch** process.
+The **ECL program** is the application/code that is executed on Thor and Roxie
+
+The **Thor** component is a cluster that executes ECL programs as a **batch** process.
 
 The **ROXIE** component is a cluster that is similar to Thor in function but is used for **real-time** processing and concurrent usage.
 
@@ -76,6 +78,26 @@ The core design goals for both Thor and Roxie is the same. Both process the data
 [[images/data-parts.png]]
 
 The above is an example of a file with 8 records split into 4 parts with 2 records in each part. Each part is assigned to a process. A 100,000 record file would be split into 4 parts with each part containing 25,000 records.
+
+## ECL
+ECL is a declarative programming language. The ECL code generates an executable data flow graph that is interpreted at runtime. The execution graph and the associated code is packaged as a C++ program and compiled into a DLL. 
+
+```ecl
+//Read data from employee and salary files
+employeeDS := DATASET(...);
+
+salaryDS := DATASET(...);
+
+//Output Employee Data
+OUTPUT(employeeDS);
+
+//Join two datasets
+joinedDS := JOIN(employeeDS, salaryDS, 
+                 LEFT.employeeId=RIGHT.employeeId);
+
+//Output the joined datasets
+OUTPUT(joinedDS);
+```
 
 ## Thor
 
@@ -117,10 +139,25 @@ ECL programs are executed on Thor by submitting the program code to the ESP serv
 
 ## ROXIE
 
-ROXIE a service engine. Data analysis outputs from Thor is published to ROXIE as a service. The service can be invoked using SOAP or REST.
+ROXIE is an API server used to publish real-time data query services. The service can be invoked using SOAP or REST and can be delivered as JSON or XML.
 
 
- 
+A ROXIE service creation process involves the following steps:
+
+1. Develop the ECL service program code
+2. Compile the ECL service and Deploy it to the ROXIE cluster
+3. Create a package definition file that defines the data assets accessed by the ECL service
+4. Deploy the package definition file. This copies the associated data to the ROXIE cluster.
+5. Invoke the ROXIE query via SOAP or REST
+
+NOTE: Packages are used to separate data from the code. Therefore, new data can be copied without altering the deployed code.  
 
 
+A ROXIE cluster can be scaled from a single compute node to 100s. Each compute node runs a single process that consists of three components. The three components share the resources of the process.
+
+The **compiled query service** as a DLL. Hundreds of query services can be deployed to a ROXIE.
+
+The **Server** process accepts client requests, executes the query service and returns the result to the client. One of the important features of the server is to manage the execution of the data flow graph. If it determines a node in a graph requires data, it sends the request to the slave components in the cluster that have the data. The Server communicates to the Slaves via multicast to account for node failures. The Server then collates the data from the slaves and executes the data flow step. Once the entire graph is executed, the Server returns the result to the calling client.
+
+The **Slave** process is mainly responsible for a disk fetch or a single ECL function like a filtered index read. The Slave process receives requests only from a Server process.
 
