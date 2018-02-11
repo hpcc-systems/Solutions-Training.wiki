@@ -82,26 +82,26 @@ The core design goals for both Thor and Roxie is the same. Both process the data
 The above is an example of a file with 8 records split into 4 parts with 2 records in each part. Each part is assigned to a process. A 100,000 record file would be split into 4 parts with each part containing 25,000 records.
 
 ## ECL
-ECL is a declarative programming language. The ECL code generates an executable data flow graph that is interpreted at runtime. The execution graph and the associated code is packaged as a C++ program and compiled into a DLL. 
+ECL is a declarative programming language. The ECL code compiler generates an activity graph by interpreting the flow of data within the program. An activity in the graph represents a data operation like a SORT or TRANSFORM. In addition to the activity graph, the compiler generates C++ code for each of the activity steps in the graph. The C++ code is compiled to a native DLL. At runtime, Thor or ROXIE interpret the activity graph and execute each step by providing the input to each step, executing the activity and flowing the results of the activity to the next step.   
 
 A simple ECL program:
 
 ```ecl
 //Read data from employee and salary files
-employeeDS := DATASET(...);
+employeeDS := DATASET([{1, 'Mary', 'Peters'}, {2, 'John', 'Smith'}], {STRING1 id, STRING25 first, STRING25 last});
 
-salaryDS := DATASET(...);
+salaryDS := DATASET([{1, 101000}, {2,99000}], {STRING1 id, REAL salary});
 
-//Output Employee Data
-OUTPUT(employeeDS);
 
 //Join the two datasets
 joinedDS := JOIN(employeeDS, salaryDS, 
-                 LEFT.employeeId=RIGHT.employeeId);
+                 LEFT.id=RIGHT.id);
 
 //Output the joined datasets
 OUTPUT(joinedDS);
 ```
+
+[[Try the code here|http://play.hpccsystems.com:8010/?Widget=ECLPlaygroundWidget]]
 
 ...and the ECL programs compiled execution graph:
 
