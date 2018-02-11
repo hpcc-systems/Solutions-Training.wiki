@@ -4,7 +4,7 @@ There are three programming components in the HPCC Systems design. Thor, Roxie a
 
 A familiarity with [[data flow graphs (diagrams)|https://en.wikipedia.org/wiki/Data_flow_diagram]] and [[declarative programming|https://en.wikipedia.org/wiki/Declarative_programming]] is a prerequisite to understanding ECL programming.
 
-## Data Flow Graphs (diagrams)
+## Data flow graphs (diagrams)
 A data flow graph in the context of an ECL program shows the flow of data from one activity to the other. 
 
 Let us consider a simple ECL program that reads data from two datasets and joins them to form a third dataset:
