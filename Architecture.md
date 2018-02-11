@@ -88,9 +88,12 @@ A simple ECL program:
 
 ```ecl
 //Read data from employee and salary files
-employeeDS := DATASET([{1, 'Mary', 'Peters'}, {2, 'John', 'Smith'}], {STRING1 id, STRING25 first, STRING25 last});
+employeeDS := DATASET([{1, 'Mary', 'Peters'}, 
+                       {2, 'John', 'Smith'}], 
+                       {STRING1 id, STRING25 first, STRING25 last});
 
-salaryDS := DATASET([{1, 101000}, {2,99000}], {STRING1 id, REAL salary});
+salaryDS := DATASET([{1, 101000}, {2,99000}], 
+                     {STRING1 id, REAL salary});
 
 
 //Join the two datasets
