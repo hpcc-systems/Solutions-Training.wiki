@@ -30,3 +30,5 @@ OUTPUT(joinedDS);
 The data flow graph for the above example is shown below:
 
 [[images/ecl-data-flow.png]]
+
+NOTE: Representing a programs flow using a data flow graph shows the ECL compiler optimization and parallelization opportunities. For example, reading the employee and salary datasets can be done in parallel.  
