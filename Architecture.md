@@ -103,7 +103,7 @@ OUTPUT(joinedDS);
 
 [[Try the code here|http://play.hpccsystems.com:8010/?Widget=ECLPlaygroundWidget]]
 
-...and the ECL programs Activity graph:
+...and the ECL programs activity graph:
 
 [[images/ecl-graph.png]] 
 
