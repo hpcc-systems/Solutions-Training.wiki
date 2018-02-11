@@ -1,0 +1,32 @@
+# Summary
+
+There are three programming components in the HPCC Systems design. Thor, Roxie and the ECL program. This page is dedicated to understanding ECL programming.
+
+A familiarity with [[data flow graphs (diagrams)|https://en.wikipedia.org/wiki/Data_flow_diagram]] and [[declarative programming|https://en.wikipedia.org/wiki/Declarative_programming]] is a prerequisite to understanding ECL programming.
+
+## Data Flow Graphs (diagrams)
+A data flow graph in the context of an ECL program shows the flow of data from one activity to the other. 
+
+Let us consider a simple ECL program that reads data from two datasets and joins them to form a third dataset:
+
+```ecl
+//Read data from employee and salary files
+employeeDS := DATASET([{1, 'Mary', 'Peters'}, {2, 'John', 'Smith'}], {STRING1 id, STRING25 first, STRING25 last});
+
+salaryDS := DATASET([{1, 101000}, {2,99000}], {STRING1 id, REAL salary});
+
+
+//Join the two datasets
+joinedDS := JOIN(employeeDS, salaryDS, 
+                 LEFT.id=RIGHT.id);
+
+//Output the joined datasets
+OUTPUT(joinedDS);
+```
+
+[[Try the code here|http://play.hpccsystems.com:8010/?Widget=ECLPlaygroundWidget]]
+
+
+The data flow graph for the above example is shown below:
+
+[[images/ecl-data-flow.png]]
