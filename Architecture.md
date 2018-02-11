@@ -82,7 +82,7 @@ The core design goals for both Thor and Roxie is the same. Both process the data
 The above is an example of a file with 8 records split into 4 parts with 2 records in each part. Each part is assigned to a process. A 100,000 record file would be split into 4 parts with each part containing 25,000 records.
 
 ## ECL
-ECL is a declarative programming language. The ECL code compiler generates an activity graph by interpreting the flow of data within the program. An activity in the graph represents a data operation like a SORT or TRANSFORM. In addition to the activity graph, the compiler generates C++ code for each of the activity steps in the graph. The C++ code is compiled to a native DLL. At runtime, Thor or ROXIE interpret the activity graph and execute each step by providing the input to each step, executing the activity and flowing the results of the activity to the next step.   
+ECL is a [[declarative|https://en.wikipedia.org/wiki/Declarative_programming]] programming language. The ECL code compiler generates an [[activity graph|https://en.wikipedia.org/wiki/Activity_diagram]] by interpreting the flow of data within the program. An activity in the graph represents a data operation like a SORT or TRANSFORM. In addition to the activity graph, the compiler generates C++ code for each of the activity steps in the graph. The C++ code is compiled to a native DLL. At runtime, Thor or ROXIE interpret the activity graph and execute each step by providing the input to each step, executing the activity and flowing the results of the activity to the next step.   
 
 A simple ECL program:
 
