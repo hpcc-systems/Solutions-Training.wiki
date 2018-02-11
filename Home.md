@@ -3,7 +3,7 @@ HPCC Systems is the Open Source platform developed by LexisNexis Risk Solutions 
 
 HPCC Systems is designed to process petabyte of data and integrate data from thousands of sources. 
 
-One important distinction between other similar tools and HPCC Systems is that innovation and quality of HPCC Systems has a direct impact to the success of LexisNexis. Therefore, HPCC Systems is rigorously tested and supported by experts in data analysis.  
+One important distinction between other similar tools and HPCC Systems is that the innovation and quality of HPCC Systems has a direct impact to the success of LexisNexis. Therefore, HPCC Systems is rigorously tested and supported by experts in data analysis.  
 
 HPCC Systems is used and certified in production environments within LexisNexis.
 
