@@ -43,3 +43,5 @@ In declarative programming programmers write logic without describing the contro
 The following example shows how you can interpret an ECL program:
 
 [[images/ecl-declarative-example.png]]
+
+Generally, each step in an ECL program represents an activity in the data flow graph. There a few exceptions which we will cover in the later sections. 
