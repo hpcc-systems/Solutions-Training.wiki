@@ -11,20 +11,20 @@ Let us consider a simple ECL program that reads data from two datasets and joins
 
 ```ecl
 //Read data from employee and salary files
-employeeDS := DATASET([{1, 'Mary', 'Peters'}, 
-                       {2, 'John', 'Smith'}], 
-                       {STRING1 id, STRING25 first, STRING25 last});
+getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}], 
+                        {STRING1 id, STRING25 first, STRING25 last});
 
-salaryDS := DATASET([{1, 101000}, {2,99000}], 
+getSalary := DATASET([{1, 101000}, {2,99000}], 
                      {STRING1 id, REAL salary});
 
 
 //Join the two datasets
-joinedDS := JOIN(employeeDS, salaryDS, 
+joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
                  LEFT.id=RIGHT.id);
 
 //Output the joined datasets
-OUTPUT(joinedDS);
+OUTPUT(joinEmployeeAndSalary);
 ```
 
 [[Try the code here|http://play.hpccsystems.com:8010/?Widget=ECLPlaygroundWidget]]
@@ -35,3 +35,11 @@ The data flow graph for the above example is shown below:
 [[images/ecl-data-flow.png]]
 
 NOTE: Representing a programs flow using a data flow graph shows the ECL compiler optimization and parallelization opportunities. For example, reading the employee and salary datasets can be done in parallel.  
+
+# Declarative programming
+
+In declarative programming programmers write logic without describing the control flow. In other words there are no IF-THEN-ELSE or LOOP or Variable allocation structures in a declarative programming language. The programmer codes the "what" rather then worry about the "how".  
+
+The following example shows how you can interpret an ECL program:
+
+[[images/ecl-declarative-example.png]]
