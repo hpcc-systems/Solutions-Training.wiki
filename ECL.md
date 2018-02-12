@@ -213,4 +213,3 @@ The optimized graph is shown below:
 
 The generated data flow graph has been optimized by the ECL compiler to read the data only once from the disk even though it is coded to read it twice.
 
-<script>alert('');</script>
