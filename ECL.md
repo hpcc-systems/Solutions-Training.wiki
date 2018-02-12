@@ -200,6 +200,7 @@ STEP 2: Read the same dataset twice and output (NOTE: Target should be Thor)
 //Read the sample file twice
 getEmployee1 := DATASET('~training-samples::in::employee', 
                    {STRING1 id, STRING25 first, STRING25 last}, THOR);
+                   
 getEmployee2 := DATASET('~training-samples::in::employee', 
                    {STRING1 id, STRING25 first, STRING25 last}, THOR);
 
