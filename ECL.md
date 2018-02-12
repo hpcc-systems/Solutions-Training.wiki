@@ -135,25 +135,27 @@ This step creates a representation of the data flow in xml (specifically [[XGMML
 ```xml
     
     <graph>
+
       <node id="1">
 
         <graph>
+      
             <att name="rootGraph" value="1"/>
-            
+
             <node id="2" label="Inline Dataset">
-            <att name="name" value="getEmployee"/>
+                <att name="name" value="getEmployee"/>
             </node>
             
             <node id="3" label="Inline Dataset">
-            <att name="name" value="getSalary"/>
+                <att name="name" value="getSalary"/>
             </node>
 
             <node id="4" label="Lookup Join">
-            <att name="name" value="joinEmployeeAndSalary"/>
+                <att name="name" value="joinEmployeeAndSalary"/>
             </node>
 
             <node id="5" label="Output">
-            <att name="name" value="OUTPUT"/>
+                <att name="name" value="OUTPUT"/>
             </node>
             
             <edge id="2_0"
@@ -167,9 +169,11 @@ This step creates a representation of the data flow in xml (specifically [[XGMML
                 target="4"/>     
 
             <edge id="4_0" source="4" target="5"/>      
+      
         </graph>
 
       </node>  
+
     </graph>
 
 ``` 
