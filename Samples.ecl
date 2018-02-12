@@ -1,20 +1,37 @@
 
 
-//Read data from employee and salary files
+// //Read data from employee and salary files
+// getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+//                         {2, 'John', 'Smith'}], 
+//                         {STRING1 id, STRING25 first, STRING25 last});
+
+
+// getSalary := DATASET([{1, 101000}, {2,99000}], 
+//                      {STRING1 id, REAL salary});
+
+
+// //Join the two datasets
+// joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
+//                  LEFT.id=RIGHT.id);
+
+// //Output the joined datasets
+// OUTPUT(joinEmployeeAndSalary);
+
+
+
+              
+//Create a dataset file on disk
 getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
                         {2, 'John', 'Smith'}], 
                         {STRING1 id, STRING25 first, STRING25 last});
 
-getSalary := DATASET([{1, 101000}, {2,99000}], 
-                     {STRING1 id, REAL salary});
 
+OUTPUT(getEmployee,,'~training-samples::in::employee', OVERWRITE);                        
 
-//Join the two datasets
-joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
-                 LEFT.id=RIGHT.id);
+//Read the sample file twice
+getEmployee1 := DATASET('~training-samples::in::employee', {STRING1 id, STRING25 first, STRING25 last}, THOR);
+getEmployee2 := DATASET('~training-samples::in::employee', {STRING1 id, STRING25 first, STRING25 last}, THOR);
 
-//Output the joined datasets
-OUTPUT(joinEmployeeAndSalary);
-
-
-
+//Output the results of each of the reads
+OUTPUT(getEmployee1);
+OUTPUT(getEmployee2);

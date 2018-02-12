@@ -177,3 +177,35 @@ This step creates a representation of the data flow in xml (specifically [[XGMML
     </graph>
 
 ``` 
+
+## Optimization
+
+One of the key functions of the ECL compiler is to introspect a user developed ECL program and perform the optimization. For example, the program might be coded to read the same dataset twice, but the optimizer would optimize it to read it only once. Let us illustrate this with an example:
+
+STEP 1: Create some dummy data on disk
+
+```ecl
+getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}], 
+                        {STRING1 id, STRING25 first, STRING25 last});
+
+
+OUTPUT(getEmployee,,'~training-samples::in::employee', OVERWRITE); 
+``` 
+
+STEP 2: Read the same dataset twice and output (NOTE: Target should be Thor)
+
+
+```
+//Read the sample file twice
+getEmployee1 := DATASET('~training-samples::in::employee', {STRING1 id, STRING25 first, STRING25 last}, THOR);
+getEmployee2 := DATASET('~training-samples::in::employee', {STRING1 id, STRING25 first, STRING25 last}, THOR);
+
+//Output the results of each of the reads
+OUTPUT(getEmployee1);
+OUTPUT(getEmployee2);
+```
+
+The optimized graph is shown below:
+
+[[images/ecl-optimized.png]]
