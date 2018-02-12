@@ -36,7 +36,7 @@ The data flow graph for the above example is shown below:
 
 NOTE: Representing a programs flow using a data flow graph shows the ECL compiler optimization and parallelization opportunities. For example, reading the employee and salary datasets can be done in parallel.  
 
-# Declarative programming
+## Declarative programming
 
 In declarative programming programmers write logic without describing the control flow. In other words there are no IF-THEN-ELSE or LOOP or Variable allocation structures in a declarative programming language. The programmer codes the "what" rather then worry about the "how".  
 
