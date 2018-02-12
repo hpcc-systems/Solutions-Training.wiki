@@ -124,4 +124,52 @@ getSalary := DATASET([{1, 101000}, {2,99000}],
 joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
                  LEFT.id=RIGHT.id);
 
+//Output the results of the join
+OUTPUT(joinEmployeeAndSalary);
 ```
+
+### Data flow graph generation  
+
+This step creates a representation of the data flow in xml (specifically [[XGMML|https://en.wikipedia.org/wiki/XGMML]]).
+
+```xml
+    
+    <graph>
+      <node id="1">
+
+        <graph>
+            <att name="rootGraph" value="1"/>
+            
+            <node id="2" label="Inline Dataset">
+            <att name="name" value="getEmployee"/>
+            </node>
+            
+            <node id="3" label="Inline Dataset">
+            <att name="name" value="getSalary"/>
+            </node>
+
+            <node id="4" label="Lookup Join">
+            <att name="name" value="joinEmployeeAndSalary"/>
+            </node>
+
+            <node id="5" label="Output">
+            <att name="name" value="OUTPUT"/>
+            </node>
+            
+            <edge id="2_0"
+                label="LEFT"
+                source="2"
+                target="4"/>
+            
+            <edge id="3_0"
+                label="RIGHT"
+                source="3"
+                target="4"/>     
+
+            <edge id="4_0" source="4" target="5"/>      
+        </graph>
+
+      </node>  
+    </graph>
+
+``` 
