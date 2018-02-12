@@ -1,6 +1,6 @@
 # Summary
 
-There are three programming components in the HPCC Systems design. Thor, Roxie and the ECL program. This page is dedicated to understanding ECL programming.
+There are three programming components in the HPCC Systems design. Thor, Roxie and the ECL program. This page is dedicated to understanding ECL program.
 
 A familiarity with [[data flow graphs (diagrams)|https://en.wikipedia.org/wiki/Data_flow_diagram]] and [[declarative programming|https://en.wikipedia.org/wiki/Declarative_programming]] is a prerequisite to understanding ECL programming.
 
@@ -44,4 +44,13 @@ The following example shows how you can interpret an ECL program:
 
 [[images/ecl-declarative-example.png]]
 
-Generally, each step in an ECL program represents an activity in the data flow graph. There a few exceptions which we will cover in the later sections. 
+Generally, each step in an ECL program represents an activity in the data flow graph. There are a few exceptions which we will cover in the later sections. 
+
+NOTE: Experts with the knowledge of the problem domain are the best data programmers. ECL is designed to enable such experts by providing a simple programming interface.   
+
+# The ECL Compiler
+
+The following diagram describes the job of the ECL compiler
+
+[[images/ecl-compiler-steps.png]]
+
