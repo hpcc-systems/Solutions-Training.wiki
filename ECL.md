@@ -50,7 +50,78 @@ NOTE: Experts with the knowledge of the problem domain are the best data program
 
 # The ECL Compiler
 
-The following diagram describes the job of the ECL compiler
+The following diagram describes the stages of the ECL compiler
 
 [[images/ecl-compiler-steps.png]]
 
+## Parsing 
+
+The parsing stage involves creating the data flow graph that is not been optimized. The ECL Compiler performs the following checks during this phase:
+
+### Syntax Check 
+
+In this check the program is validated if it conforms to the syntactic grammar.  
+
+```ecl
+
+getEmployee := DATASET( {1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}, 
+                        {STRING1 id, STRING25 first, STRING25 last});
+
+```
+
+Error at line 2:
+
+	syntax error near "{" : expected CHOOSEN, COUNT, LENGTH, SIZEOF
+
+because the datasets inline records are not wrapped by []. 
+
+The correct syntax would be:
+
+
+```ecl
+
+getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}], 
+                         {STRING1 id, STRING25 first, STRING25 last});
+
+```
+
+### Semantic Check
+
+In this check the program is validated if it is meaningful. For example:
+
+```ecl
+getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}], 
+                        {STRING1 id, STRING25 first, STRING25 last});
+
+//Join the two datasets
+joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
+                 LEFT.id=RIGHT.id);
+```
+
+The second statement uses the activity getSalary which has not been declared. You should see an error of the form:
+
+Error at line 6:
+
+	Unknown identifier "getSalary"
+
+
+The correct ECL code would be:
+
+```ecl
+//Read data from employee and salary files
+getEmployee := DATASET([{1, 'Mary', 'Peters'}, 
+                        {2, 'John', 'Smith'}], 
+                        {STRING1 id, STRING25 first, STRING25 last});
+
+getSalary := DATASET([{1, 101000}, {2,99000}], 
+                     {STRING1 id, REAL salary});
+
+
+//Join the two datasets
+joinEmployeeAndSalary := JOIN(getEmployee, getSalary, 
+                 LEFT.id=RIGHT.id);
+
+```
