@@ -200,7 +200,7 @@ STEP 2: Read the same dataset twice and output (NOTE: Target should be Thor)
 //Read the sample file twice
 getEmployee1 := DATASET('~training-samples::in::employee', 
                    {STRING1 id, STRING25 first, STRING25 last}, THOR);
-                   
+
 getEmployee2 := DATASET('~training-samples::in::employee', 
                    {STRING1 id, STRING25 first, STRING25 last}, THOR);
 
@@ -215,4 +215,20 @@ The optimized graph is shown below:
 
 
 The generated data flow graph has been optimized by the ECL compiler to read the data only once from the disk even though it is coded to read it twice.
+
+## C++ Code Generation
+
+The data flow graph provides the graph execution engines (Thor Master or ROXIE Server) information to navigate and execute the activities. To make an activity steps execution as efficient as possible, the ECL compiler generates callback C++ functions that represents the activity. 
+
+## Compilation (DLL)
+
+The combined code of all the activates and the data flow graph in an ECL program is packaged into a DLL. 
+
+## Deployed to the execution engines
+
+The DLL's are then deployed to either Thor and ROXIE or both.  
+
+# The ECL code executor
+
+In the case of Thor the code execution is managed by the Thor Master. In the case of ROXIE the code execution is managed by the ROXIE Server. In the case of Thor Master, the master is responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the slave or the master. Size of data and data locality will determine who executes it. 
 
