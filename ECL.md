@@ -230,7 +230,9 @@ The DLL's are then deployed to either Thor and ROXIE or both.
 
 # The ECL code executor
 
-In the case of Thor the code execution is managed by the Thor Master and in the case of ROXIE the code execution is managed by the ROXIE Server. The Thor master is responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the slave or the master. Size of data and data locality will determine who executes the activity. 
+In the case of Thor the code execution is managed by the Thor Master and in the ROXIE code execution is managed by the ROXIE Server. 
+
+The Thor master is responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the slave or the master. Size of data and data locality will determine who executes the activity. 
 
 
 Thor Program coding to execution workflow:
