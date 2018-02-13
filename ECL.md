@@ -245,8 +245,7 @@ Thor Program coding to execution workflow:
 5. After compilation, the ECLCC server updates the workunit entry in Dali
 6. Dali queues the workunit in the Agent queue
 7. Agent executor de-queues and creates an ECL Agent to execute the job  
-8. If the ECL Agent executes the program, the ECL Agent updates the workunit entry with the results
-If the ECL Agent determines that it has send it to a Thor cluster, it queues the workunit in the respective Thor's queue
+8. (a) If the ECL Agent executes the program, the ECL Agent updates the workunit entry with the results (b) If the ECL Agent determines that it has send it to a Thor cluster, it queues the workunit in the respective Thor's queue
 9. The Thor Master de-queues the workunit entry and executes the ECL program
 10. The Dali workunit entry is updated with the entry 
 
