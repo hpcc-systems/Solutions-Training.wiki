@@ -38,7 +38,7 @@ NOTE: Representing a programs flow using a data flow graph shows the ECL compile
 
 ## Declarative programming
 
-In declarative programming programmers write logic without describing the control flow. In other words there are no IF-THEN-ELSE or LOOP or Variable allocation structures in a declarative programming language. The programmer codes the "what" rather then worry about the "how".  
+In declarative programming, programmers write logic without describing the control flow. In other words there are no IF-THEN-ELSE or LOOP or Variable allocation structures in a declarative programming language. The programmer codes the "what" rather then worry about the "how".  
 
 The following example shows how you can interpret an ECL program:
 
