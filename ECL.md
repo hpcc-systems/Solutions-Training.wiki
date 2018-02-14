@@ -226,16 +226,18 @@ The combined code of all the activates and the data flow graph in an ECL program
 
 ## Deployed to the execution engines
 
-The DLL's are then deployed to either Thor and ROXIE or both.  
+The DLL's are then deployed to either Thor or ROXIE or both.  
 
-# The ECL code executor
-
-In the case of Thor the code execution is managed by the Thor Master and in the ROXIE code execution is managed by the ROXIE Server. 
-
-The Thor master is responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the slave or the master. Size of data and data locality will determine who executes the activity. 
+# The ECL program deployment and execution
 
 
-Thor program code to execution workflow:
+## Execution
+
+The engines (Thor, Roxie) are responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the Slave or the Master (in Thor)/Server (in ROXIE). Size of data and data locality will determine who executes the activity. 
+
+
+
+## Thor ECL program deployment and execution workflow:
 
 [[images/program-execution-thor.png]]
 
@@ -251,7 +253,7 @@ Thor program code to execution workflow:
 9. The Thor Master de-queues the workunit entry and executes the ECL program
 10. The Thor Master updates the Dali workunit entry with the results of the execution
 
-ROXIE program code to execution workflow:
+## ROXIE ECL program deployment and execution workflow:
 
 
 [[images/program-execution-roxie.png]]
@@ -268,7 +270,7 @@ ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 * A-6 The compiled query is published to a target roxie by the client through ESP
 * A-7 ESP requests Dali to publish the query
 * A-8 Dali publishes the DLL to the target ROXIE
-* A-9 The datasets accessed by the ECL program is copied over from the Thor cluster (This can be set to occur when the ROXIE           service is requested for the first time)
+* A-9 The datasets accessed by the ECL program is copied over from the Thor cluster (This can be set to occur when the ROXIE service is requested for the first time)
 
 
 **Scenario B**
@@ -281,3 +283,4 @@ ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 **Execution**
 
 The deployed ROXIE program creates a wrapper SOAP/REST endpoint. Invoking the end point, initiates the ROXIE Server process to execute the ECL Program by interpreting its data flow graph. The result is immediately returned to the caller.
+
