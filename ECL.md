@@ -218,11 +218,11 @@ The generated data flow graph has been optimized by the ECL compiler to read the
 
 ## C++ Code Generation
 
-The data flow graph provides the graph execution engines (Thor Master or ROXIE Server) information to navigate and execute the activities. To make an activity steps execution as efficient as possible, the ECL compiler generates callback C++ functions that represents the activity. 
+The data flow graph provides the graph execution engines (Thor or ROXIE) information to navigate and execute the activities. To make an activities execution as efficient as possible, the ECL compiler generates C++ functions that represents the activity. 
 
 ## Compilation (DLL)
 
-The combined code of all the activates and the data flow graph in an ECL program is packaged into a DLL. 
+The combined C++ code of all the activates and the data flow graph in an ECL program is compiled into a dynamic link library (DLL). 
 
 ## Deployed to the execution engines
 
