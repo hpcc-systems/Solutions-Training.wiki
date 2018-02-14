@@ -148,20 +148,49 @@ ECL programs are executed on Thor by submitting the program code to the ESP serv
 
 [[images/program-execution-thor.png]]
 
+1. The client submits the ECL program to ESP
+2. ESP calls Dali to create a workunit entry and embeds the ECL program in the workunit
+3. Dali queues a compile job to ECLCC server
+4. ECLCC Server de-queues the entry and compiles the ECL program to a DLL
+5. After compilation, the ECLCC server updates the workunit entry in Dali by adding the DLL
+6. Dali queues the workunit in the Agent queue
+7. Agent executor de-queues and creates an ECL Agent to execute the job  
+8. If the ECL Agent executes the program, the ECL Agent updates the workunit entry with the results (scenario a). If the ECL Agent determines that it has send it to a Thor cluster, it queues the workunit in the respective Thor's queue (scenario b).
+9. The Thor Master de-queues the workunit entry and executes the ECL program
+10. The Thor Master updates the Dali workunit entry with the results of the execution
+
 ## ROXIE
 
 ROXIE is an API server used to publish real-time data query services. The service can be invoked using SOAP or REST and can be delivered as JSON or XML.
 
+[[images/program-execution-roxie.png]]
 
-A ROXIE service creation process involves the following steps:
 
-1. Develop the ECL service program code
-2. Compile the ECL service and Deploy it to the ROXIE cluster
-3. Create a package definition file that defines the data assets accessed by the ECL service
-4. Deploy the package definition file. This copies the associated data to the ROXIE cluster.
-5. Invoke the ROXIE query via SOAP or REST
+ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 
-[[images/roxie-data-flow.png]]
+**Scenario A**
+
+* A-1 ECL Program is submitted for compilation to ESP
+* A-2 ESP creates a workunit entry for the ECL Program in Dali
+* A-3 Dali queues a compile job to ECLCC Server
+* A-4 ECLCC Server de-queues the entry and compiles the ECL program to a DLL
+* A-5 After compilation, the ECLCC server updates the workunit entry in Dali by adding the DLL
+* A-6 The compiled query is published to a target roxie by the client through ESP
+* A-7 ESP requests Dali to publish the query
+* A-8 Dali publishes the DLL to the target ROXIE
+* A-9 The datasets accessed by the ECL program is copied over from the Thor cluster (This can be set to occur when the ROXIE service is requested for the first time)
+
+
+**Scenario B**
+
+* B-1 ECL Program is compiled to a DLL on the client system and deployed to ROXIE
+* B-2 A Package file with the data definitions for the ECL Program is created and copied to ROXIE
+* B-3 The datasets accessed by the ECL program is copied over from the Thor cluster 
+
+
+**Execution**
+
+The deployed ROXIE program creates a wrapper SOAP/REST endpoint. Invoking the end point, initiates the ROXIE Server process to execute the ECL Program by interpreting its data flow graph. The result is immediately returned to the caller.
 
 NOTE: Packages are used to separate data from the code. Therefore, new data can be copied without altering the deployed code.  
 
