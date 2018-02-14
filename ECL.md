@@ -280,4 +280,4 @@ ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 
 **Execution**
 
-The deployed ROXIE program creates a wrapper SOAP/REST endpoint. Invoking the end point, initiates the ROXIE Server process to execute the ECL Program.
+The deployed ROXIE program creates a wrapper SOAP/REST endpoint. Invoking the end point, initiates the ROXIE Server process to execute the ECL Program by interpreting its data flow graph. The result is immediately returned to the caller.
