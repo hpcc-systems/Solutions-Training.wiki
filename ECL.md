@@ -258,9 +258,9 @@ ROXIE program code to execution workflow:
 
 ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 
-**Scenario A **
+**Scenario A**
 
-A-1 ECL Program is submitted for compilation to ESP
+* A-1 ECL Program is submitted for compilation to ESP
 A-2 ESP creates a workunit entry for the ECL Program in Dali
 A-3 Dali queues a compile job to ECLCC Server
 A-4 ECLCC Server de-queues the entry and compiles the ECL program to a DLL
