@@ -233,8 +233,9 @@ The DLL's are then deployed to either Thor or ROXIE or both.
 
 ## Execution
 
-The engines (Thor, Roxie) are responsible for interpreting the data flow graph and determining if an activity/subgraph is executed by the Slave or the Master (in Thor)/Server (in ROXIE). Size of data and data locality will determine who executes the activity. 
+A Thor programs execution begins with the Thor Master. The Thor Master interprets the data flow graph and determines which Thor component (master or slave) has to execute the activity. If the Thor Master determines it has to hand off the execution to the Thor Slaves, the Master manages the communication and any data marshalling that is needed with the Slaves. Slaves are capable of executing a subgraph by themselves.   
 
+A ROXIE programs execution begins with the ROXIE Server. The ROXIE Server interprets the data flow graph and executes most of the computational activities. When an activity is dependent on data from the disk, the Server delegates that activities execution to the ROXIE slaves that are responsible for the data. It is worth noting that in most cases, a single files data is distributed across many ROXIE slaves.
 
 
 ## Thor ECL program deployment and execution workflow:
