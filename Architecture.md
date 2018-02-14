@@ -175,7 +175,7 @@ ROXIE based ECL programs can be deployed to ROXIE in a couple of ways:
 * A-3 Dali queues a compile job to ECLCC Server
 * A-4 ECLCC Server de-queues the entry and compiles the ECL program to a DLL
 * A-5 After compilation, the ECLCC server updates the workunit entry in Dali by adding the DLL
-* A-6 The compiled query is published to a target roxie by the client through ESP
+* A-6 The compiled query is published to a target ROXIE by the client through ESP
 * A-7 ESP requests Dali to publish the query
 * A-8 Dali publishes the DLL to the target ROXIE
 * A-9 The datasets accessed by the ECL program is copied over from the Thor cluster (This can be set to occur when the ROXIE service is requested for the first time)
