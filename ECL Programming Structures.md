@@ -124,3 +124,40 @@ salesEmployees    := DATASET([{1, 'Sam', 'Knowels'},
 OUTPUT(softwareEmployees);
 OUTPUT(salesEmployees);
 ```
+
+## A Function Declaration
+
+All the activities such as DATASET, JOIN and OUTPUT that we have used thus far are all ECL functions. ECL functions provide an abstraction for reusable code. Consider an example:
+
+First let us populate a couple of files:
+
+```ecl
+Employee_Layout := RECORD
+  STRING1 id;
+  STRING25 first;
+  STRING25 last;
+END;
+
+softwareEmployees := DATASET([{1, 'Mary', 'Peters'}, 
+                              {2, 'John', 'Smith'}], 
+                                Employee_Layout);
+
+salesEmployees    := DATASET([{1, 'Sam', 'Knowels'}, 
+                              {2, 'Rodger', 'Smith'}], 
+                                Employee_Layout);
+
+OUTPUT(softwareEmployees,,'~training-samples::in::software_employee', OVERWRITE); 
+OUTPUT(salesEmployees,,'~training-samples::in::sales_employee', OVERWRITE); 
+```
+
+Since both files share the same structure, it would make sense to abstract the read to a common function: 
+
+```ecl
+DATASET getEmployee (STRING filePath) := FUNCTION 
+  RETURN DATASET(filePath,  {STRING1 id, STRING25 first, STRING25 last}, THOR);
+END;
+
+OUTPUT(getEmployee('~training-samples::in::software_employee'));
+OUTPUT(getEmployee('~training-samples::in::sales_employee'));
+```
+
