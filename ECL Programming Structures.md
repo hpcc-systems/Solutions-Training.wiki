@@ -76,8 +76,9 @@ JOIN(
 
 Grammar:
 
+```
 <activity>;
-
+```
 
 
 ## An Activity Declaration 
@@ -95,7 +96,10 @@ getEmployee := DATASET([{1, 'Mary', 'Peters'},
 
 Grammar:  
 
+```
 <label> := <activity>;
+```
+
 
 ## A Record Declaration
 
@@ -116,10 +120,12 @@ OUTPUT(salesEmployees);
 
 Grammar:  
 
+```
 <label> := RECORD
    <data_type>  <label>;
    <data_type>  <label>;
 END;
+```
 
 In the example, we are reading two datasets that are similar in structure. One of the parameters of  DATASET ECL function accepts the structure definition. In this case it is:  {STRING1 id, STRING25 first, STRING25 last}. As you have already noticed, the structure definition is repeated across both the statements. To avoid repeating structure definitions, it can be declared once and reused using a RECORD declaration:
 
@@ -200,11 +206,11 @@ OUTPUT(Employee_Module.getEmployee('~training-samples::in::sales_employee'));
 
 Grammar:
 
+```
 <label> := MODULE
 
-
-
 END;
+```
 
 ## An ECL File
 
