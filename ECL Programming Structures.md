@@ -49,7 +49,7 @@ While writing concise code is great for developing small programs, it is not an 
 
 # ECL Programming Structures
 
-## An Activity (aka)
+## An Activity (aka Action)
 
 As shown in the previous example, an ECL program can be one statement. OUTPUT is a function that has an intent of producing a result. Such functions are called as Actions in ECL. If an ECL program was to be compiled and executed on Thor, it will need at least one Action contained in it. 
 
