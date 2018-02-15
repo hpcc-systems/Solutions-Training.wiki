@@ -231,3 +231,44 @@ END;
 
 OUTPUT(Employee_Module.getEmployee('~training-samples::in::sales_employee'));
 ```
+
+## Multiple files
+
+You can separate program code by logically by using multiple files. For example, we can have:
+
+**employee_module.ecl**
+
+```ecl
+EXPORT Employee_Module := MODULE
+    EXPORT Employee_Layout := RECORD
+        STRING1 id;
+        STRING25 first;
+        STRING25 last;
+    END;
+    
+    EXPORT DATASET getEmployee (STRING filePath) := FUNCTION 
+        RETURN DATASET(filePath,  Employee_Layout, THOR);
+    END;
+END;
+```
+
+and **job.ecl**
+
+```ecl
+OUTPUT($.Employee_Module.getEmployee('~training-samples::in::sales_employee'));
+```
+
+This assumes that both files are in the same directory
+
+
+## Importing files
+
+One file can reference another by using the **IMPORT** ECL directive. To be able to effectively use the IMPORT directive, we recommend that you follow the following directory layout:
+
+```
+<root-project-directory>
+----------<domain-specific-directory>
+----------<....>
+```
+
+
