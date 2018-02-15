@@ -161,3 +161,26 @@ OUTPUT(getEmployee('~training-samples::in::software_employee'));
 OUTPUT(getEmployee('~training-samples::in::sales_employee'));
 ```
 
+## A MODULE
+
+A Module is an abstraction for combining related code. For example, if we wanted to combine Employee related declarations, we would create a module:
+
+```
+EXPORT Employee_Module := MODULE
+    EXPORT Employee_Layout := RECORD
+        STRING1 id;
+        STRING25 first;
+        STRING25 last;
+    END;
+    
+    EXPORT DATASET getEmployee (STRING filePath) := FUNCTION 
+        RETURN DATASET(filePath,  Employee_Layout, THOR);
+    END;
+END;
+
+OUTPUT(Employee_Module.getEmployee('~training-samples::in::sales_employee'));
+```
+
+## An ECL File
+
+An ECL file is a higher level abstraction than a Module and is specifically represented as a physical file. The ECL file can contain MODULE code, FUNCTION code or straight ECL declarations. A file that is an executable should always contain an ECL Action like an OUTPUT.
