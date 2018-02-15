@@ -85,5 +85,42 @@ getEmployee := DATASET([{1, 'Mary', 'Peters'},
                         {STRING1 id, STRING25 first, STRING25 last});
 ```
 
-"getEmployee" is a label for reading the employee data. It does not really read the data. 
+"getEmployee" is a label declaring an activity to read the employee data. Note that it does not read the data until an Action uses it.
 
+## A Record Declaration
+
+Consider the following ECL program example:
+
+```ecl
+softwareEmployees := DATASET([{1, 'Mary', 'Peters'}, 
+                              {2, 'John', 'Smith'}], 
+                                {STRING1 id, STRING25 first, STRING25 last});
+
+salesEmployees    := DATASET([{1, 'Sam', 'Knowels'}, 
+                              {2, 'Rodger', 'Smith'}], 
+                                {STRING1 id, STRING25 first, STRING25 last});
+
+OUTPUT(softwareEmployees);
+OUTPUT(salesEmployees);
+```
+
+In the example, we are reading two datasets that are similar in structure. One of the parameters of  DATASET ECL function accepts the structure definition. In this case it is:  {STRING1 id, STRING25 first, STRING25 last}. As you have already noticed, the structure definition is repeated across both the statements. To avoid repeating structure definitions, it can be declared once and reused using a RECORD declaration:
+
+```ecl
+Employee_Layout := RECORD
+  STRING1 id;
+  STRING25 first;
+  STRING25 last;
+END;
+
+softwareEmployees := DATASET([{1, 'Mary', 'Peters'}, 
+                              {2, 'John', 'Smith'}], 
+                                Employee_Layout);
+
+salesEmployees    := DATASET([{1, 'Sam', 'Knowels'}, 
+                              {2, 'Rodger', 'Smith'}], 
+                                Employee_Layout);
+
+OUTPUT(softwareEmployees);
+OUTPUT(salesEmployees);
+```
