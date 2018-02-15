@@ -212,7 +212,7 @@ END;
 
 ## An ECL File
 
-An ECL file is a higher level abstraction than a Module and is specifically represented as a physical file. The ECL file can contain MODULE code, FUNCTION code or straight ECL declarations. A file that is an executable should always contain an ECL Action like an OUTPUT.
+An ECL file is a higher level abstraction than a Module and is specifically represented as a physical file. The ECL file can contain MODULE code, FUNCTION code or straight ECL activity declarations. A file that is an executable should always contain an ECL Activity like an OUTPUT.
 
 An example Job.ecl file can be:
 
