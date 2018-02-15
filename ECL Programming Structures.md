@@ -74,6 +74,11 @@ JOIN(
 ); 
 ```
 
+Grammar:
+
+<activity>;
+
+
 
 ## An Activity Declaration 
 
@@ -86,6 +91,11 @@ getEmployee := DATASET([{1, 'Mary', 'Peters'},
 ```
 
 "getEmployee" is a label declaring an activity to read the employee data. Note that it does not read the data until an Action uses it.
+
+
+Grammar:  
+
+<label> := <activity>;
 
 ## A Record Declaration
 
@@ -103,6 +113,13 @@ salesEmployees    := DATASET([{1, 'Sam', 'Knowels'},
 OUTPUT(softwareEmployees);
 OUTPUT(salesEmployees);
 ```
+
+Grammar:  
+
+<label> := RECORD
+   <data_type>  <label>;
+   <data_type>  <label>;
+END;
 
 In the example, we are reading two datasets that are similar in structure. One of the parameters of  DATASET ECL function accepts the structure definition. In this case it is:  {STRING1 id, STRING25 first, STRING25 last}. As you have already noticed, the structure definition is repeated across both the statements. To avoid repeating structure definitions, it can be declared once and reused using a RECORD declaration:
 
@@ -180,6 +197,14 @@ END;
 
 OUTPUT(Employee_Module.getEmployee('~training-samples::in::sales_employee'));
 ```
+
+Grammar:
+
+<label> := MODULE
+
+
+
+END;
 
 ## An ECL File
 
