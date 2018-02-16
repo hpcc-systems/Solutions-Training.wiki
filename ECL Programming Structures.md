@@ -263,12 +263,16 @@ This assumes that both files are in the same directory
 
 ## Importing files
 
-One file can reference another by using the **IMPORT** ECL directive. To be able to effectively use the IMPORT directive, we recommend that you follow the following directory layout:
+One file can reference another by using the **IMPORT** ECL directive. To be able to effectively use the IMPORT directive, we recommend that you follow the following directory (package) layout:
 
 ```
 <root-project-directory>
 ----------<domain-specific-directory>
 ----------<....>
 ```
+
+A real example in VSCode is shown here:
+
+[[images/ecl-directory-import.png]]
 
 
