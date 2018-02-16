@@ -130,7 +130,7 @@ END;
 In the example, we are reading two datasets that are similar in structure. One of the parameters of  DATASET ECL function accepts the structure definition. In this case it is:  {STRING1 id, STRING25 first, STRING25 last}. As you have already noticed, the structure definition is repeated across both the statements. To avoid repeating structure definitions, it can be declared once and reused using a RECORD declaration:
 
 ```ecl
-Employee_Layout := RECORD
+employee_layout := RECORD
   STRING1 id;
   STRING25 first;
   STRING25 last;
@@ -138,11 +138,11 @@ END;
 
 softwareEmployees := DATASET([{1, 'Mary', 'Peters'}, 
                               {2, 'John', 'Smith'}], 
-                                Employee_Layout);
+                                employee_layout);
 
 salesEmployees    := DATASET([{1, 'Sam', 'Knowels'}, 
                               {2, 'Rodger', 'Smith'}], 
-                                Employee_Layout);
+                                employee_layout);
 
 OUTPUT(softwareEmployees);
 OUTPUT(salesEmployees);
@@ -155,7 +155,7 @@ All the activities such as DATASET, JOIN and OUTPUT that we have used thus far a
 First let us populate a couple of files:
 
 ```ecl
-Employee_Layout := RECORD
+employee_layout := RECORD
   STRING1 id;
   STRING25 first;
   STRING25 last;
@@ -163,11 +163,11 @@ END;
 
 softwareEmployees := DATASET([{1, 'Mary', 'Peters'}, 
                               {2, 'John', 'Smith'}], 
-                                Employee_Layout);
+                                employee_layout);
 
 salesEmployees    := DATASET([{1, 'Sam', 'Knowels'}, 
                               {2, 'Rodger', 'Smith'}], 
-                                Employee_Layout);
+                                employee_layout);
 
 OUTPUT(softwareEmployees,,'~training-samples::in::software_employee', OVERWRITE); 
 OUTPUT(salesEmployees,,'~training-samples::in::sales_employee', OVERWRITE); 
@@ -189,8 +189,8 @@ OUTPUT(getEmployee('~training-samples::in::sales_employee'));
 A Module is an abstraction for combining related code. For example, if we wanted to combine Employee related declarations, we would create a module:
 
 ```
-EXPORT Employee_Module := MODULE
-    EXPORT Employee_Layout := RECORD
+EXPORT employee_module := MODULE
+    EXPORT employee_layout := RECORD
         STRING1 id;
         STRING25 first;
         STRING25 last;
@@ -217,7 +217,7 @@ An ECL file is a higher level abstraction than a Module and is specifically repr
 An example Job.ecl file can be:
 
 ```ecl
-EXPORT Employee_Module := MODULE
+EXPORT employee_module := MODULE
     EXPORT Employee_Layout := RECORD
         STRING1 id;
         STRING25 first;
@@ -229,7 +229,7 @@ EXPORT Employee_Module := MODULE
     END;
 END;
 
-OUTPUT(Employee_Module.getEmployee('~training-samples::in::sales_employee'));
+OUTPUT(employee_module.getEmployee('~training-samples::in::sales_employee'));
 ```
 
 ## Multiple files
@@ -239,15 +239,15 @@ You can separate program code by logically by using multiple files. For example,
 **employee_module.ecl**
 
 ```ecl
-EXPORT Employee_Module := MODULE
-    EXPORT Employee_Layout := RECORD
+EXPORT employee_module := MODULE
+    EXPORT employee_layout := RECORD
         STRING1 id;
         STRING25 first;
         STRING25 last;
     END;
     
     EXPORT DATASET getEmployee (STRING filePath) := FUNCTION 
-        RETURN DATASET(filePath,  Employee_Layout, THOR);
+        RETURN DATASET(filePath,  employee_layout, THOR);
     END;
 END;
 ```
@@ -255,7 +255,7 @@ END;
 and **job.ecl**
 
 ```ecl
-OUTPUT($.Employee_Module.getEmployee('~training-samples::in::sales_employee'));
+OUTPUT($.employee_module.getEmployee('~training-samples::in::sales_employee'));
 ```
 
 This assumes that both files are in the same directory
