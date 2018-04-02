@@ -101,7 +101,9 @@ Grammar:
 ```
 
 
-## A Record Declaration
+## A Record Declaration (aka Dynamic Schema Binding)
+
+A runtime time binding of a Dataset to an input file layout
 
 Consider the following ECL program example:
 
